@@ -1,0 +1,67 @@
+name: 更新收盘行情和财报
+
+on:
+  workflow_dispatch:
+    inputs:
+      republish:
+        description: 数据没有变化时也重新发布网页
+        type: boolean
+        default: false
+  # 以下三行是可选的北京时间收盘后、晚间和早间补查配置。
+  # schedule:
+  #   - cron: '17 9,13 * * 1-5'
+  #   - cron: '23 23 * * *'
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: a-share-research-publish
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: 读取行情和已披露报表
+        run: python3 tools/refresh.py
+      - name: 检查报表、行情和历史示例
+        run: |
+          python3 tools/refresh.py --verify
+          python3 tools/test_refresh.py
+      - name: 保留通过校验的数据并刷新 Pages
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPUBLISH: ${{ inputs.republish }}
+        run: |
+          set -euo pipefail
+          git add -- index.html data/status.json
+          changed=false
+          if ! git diff --cached --quiet; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            stamp=$(python3 -c 'import json; m=json.load(open("data/status.json")); print(m["trade"],m["asof"])')
+            git commit -m "更新收盘及财报数据 $stamp" -- index.html data/status.json
+            gh auth setup-git
+            git push origin HEAD:main
+            changed=true
+          fi
+          python3 - <<'PY' >> "$GITHUB_STEP_SUMMARY"
+          import json
+          m=json.load(open('data/status.json'))
+          print('## A 股价值研究台')
+          print('收盘日',m['trade'],'，财报资料截至',m['asof'])
+          print('行情',m['counts']['stocks'],'条，已有可比报告',sum(m['periods'].values()),'份，待补齐',len(m['pending']),'份。')
+          PY
+          if [[ "$changed" == true || "$REPUBLISH" == true ]]; then
+            gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds" --silent
+          fi
+      - name: 核对公开网页和数据摘要
+        run: python3 tools/check_site.py
+
