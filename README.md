@@ -10,13 +10,13 @@
 
 [**打开研究台**](https://staffbao.github.io/A-Share-Value-Lab/)　·　[使用指南](https://staffbao.github.io/A-Share-Value-Lab/#guide)　·　[设计过程](https://staffbao.github.io/A-Share-Value-Lab/#design)　·　[三个比率怎么算](https://staffbao.github.io/A-Share-Value-Lab/#ratios)
 
-下面的例子用的是 2026 年 12 月 17 日的收盘价和 2026 年三季报。都是我拿来学着看报表的例子，不构成买卖建议。
+工作台默认打开最近一次发布的数据。要跟着下面的例子算，请先切到 [2026 年 12 月 17 日的教学快照](https://staffbao.github.io/A-Share-Value-Lab/?sample=20261217)，财报用的是 2026 年三季报。文中的公司只用来说明怎么算，不构成买卖建议。
 
 ### 工作台预览
 
 [查看高清截图](https://staffbao.github.io/A-Share-Value-Lab/preview.png)　·　[打开可操作的研究台](https://staffbao.github.io/A-Share-Value-Lab/)
 
-[![工作台界面预览](https://staffbao.github.io/A-Share-Value-Lab/preview.png)](https://staffbao.github.io/A-Share-Value-Lab/preview.png)
+[![工作台界面预览](https://staffbao.github.io/A-Share-Value-Lab/preview.png?v=20261221)](https://staffbao.github.io/A-Share-Value-Lab/preview.png)
 
 ## 我是怎么一步步做出来的
 
@@ -56,7 +56,7 @@
 
 ### 实验一　只改一个数字
 
-在「捡烟蒂」里点「重置」，选 NCAV。保留「大于等于」，把右边的数字从 1 改到 1.25，再改到 1.5。点右上角的柱子也行。
+先打开[教学快照](https://staffbao.github.io/A-Share-Value-Lab/?sample=20261217)，在「捡烟蒂」里点「重置」，选 NCAV。保留「大于等于」，把右边的数字从 1 改到 1.25，再改到 1.5。点右上角的柱子也行。
 
 按 12 月 17 日的数据，1 倍时有 21 家，1.25 倍剩 7 家，1.5 倍剩 5 家。这 5 家里，有 4 家的净现金和折后 NNWC 都是负数。
 
@@ -108,11 +108,13 @@
 
 ## 数据口径与离线使用
 
+点顶部的「数据日期与来源」就能看到这份行情是哪天的。报表按公司分批披露，具体用的是哪一期，点公司名看明细。收盘价、市值、PB、PE、滚动股息率、滚动利润和捡烟蒂的三种比率跟着数据更新。指数成分、估值历史分位、股东名单和大白马的多年资料仍沿用教学快照，日期各有不同。可以查[本次数据记录](data/status.json)和[更新说明](UPDATING.md)。
+
 12 月 17 日那份样本一共 5,582 条，单列 ST 和 \*ST 的 195 条以后，还有 5,387 条。其中净现金能算出 5,288 条，NCAV 和折后 NNWC 各 5,286 条。页面按未四舍五入的数值筛选，缺数据的公司不通过对应的条件。
 
 净现金取合并现金流量表里的期末现金及现金等价物，减去短期借款、长期借款、应付债券、租赁负债等八项估算有息负债。票据里有多少属于融资、哪些钱被限制使用、有没有客户保证金，都要另查。
 
 NCAV 取流动资产合计，扣除全部负债和权益类优先股。折后 NNWC 只算货币资金、交易性金融资产、75% 的应收账款和 50% 的存货，扣的两项相同。筛选门槛可以改，公式里的折扣固定。用合并报表的数字和总市值比，还要考虑少数股东权益、资产能卖多少钱、清算要花多少钱。具体科目可以点「公式与来源」查。
 
-想断网看，打开[使用指南](https://staffbao.github.io/A-Share-Value-Lab/#guide)，滑到底部点「下载离线版」，也可以直接下载 [index.html](https://github.com/StaffBao/A-Share-Value-Lab/raw/refs/heads/main/index.html)。用 Chrome 或 Edge 打开下载的 `A股价值研究台_20261217.html` 就能筛公司、看明细，点出去看公告需要联网。
+想断网看，打开[使用指南](https://staffbao.github.io/A-Share-Value-Lab/#guide)，滑到底部点「下载离线版」，也可以直接下载 [index.html](https://github.com/StaffBao/A-Share-Value-Lab/raw/refs/heads/main/index.html)。用 Chrome 或 Edge 打开下载的 HTML 就能筛公司、看明细，点出去看公告需要联网。
 
