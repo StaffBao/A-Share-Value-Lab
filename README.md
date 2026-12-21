@@ -10,7 +10,13 @@
 
 > 这是我的学习笔记和一份可操作的 A 股快照。行情取自 **2026 年 12 月 17 日收盘**，财务及股东数据截至 **2026 年 9 月 30 日**。页面不会自动更新行情。文中的公司用来核对计算过程，不构成买卖建议。
 
-[![A 股价值研究台截图。左侧修改指标，中间查看名单，右上方试算门槛，下方查看接近门槛的公司。](preview.png)](https://staffbao.github.io/A-Share-Value-Lab/)
+### 工作台预览
+
+[**打开可操作的研究台**](https://staffbao.github.io/A-Share-Value-Lab/)　·　[**单独查看高清截图（PNG，约 166 KB）**](https://staffbao.github.io/A-Share-Value-Lab/preview.png)
+
+左侧改条件，右上角试算不同门槛，中间点公司名看财报，下方查看刚好没入选的公司。
+
+[![工作台界面预览](https://staffbao.github.io/A-Share-Value-Lab/preview.png)](https://staffbao.github.io/A-Share-Value-Lab/preview.png)
 
 ## 我是怎么一步步做出来的
 
