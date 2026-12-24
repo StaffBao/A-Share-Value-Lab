@@ -1,23 +1,23 @@
 {
   "archive": "2026-12-17",
-  "asof": "2026-12-21",
+  "asof": "2026-12-24",
   "counts": {
     "cash": 5289,
     "cash1": 4,
     "missingReport": 2,
     "ncav": 5287,
-    "ncav1": 20,
+    "ncav1": 23,
     "nnwc1": 0,
-    "st": 195,
-    "stocks": 5583
+    "st": 196,
+    "stocks": 5584
   },
-  "html_sha256": "b94066ddac89cdee8a6b7deb8e97064cbeec6d79d2c51f60b1d1ba898a89026d",
+  "html_sha256": "4ed29c39a9f4cefe99c482b539670389ab0e6e5ac24398e509d525956367044e",
   "pending": {},
   "periods": {
-    "2026-09-30": 5581
+    "2026-09-30": 5582
   },
-  "quotes_sha256": "bc29a88d35f99a8f0c07d5288a720093a2ae6bf234d61846640f1a40f6db1f15",
-  "reports_sha256": "5ff9fb63694b6425c86024871190007560e1f8221144b6d2122689a5328cceca",
+  "quotes_sha256": "5d13462973ccd492b02970747201ea152e927ff4673470f32622174cfc44c724",
+  "reports_sha256": "c88249e41176bafb897e2d58a8212f37703887775eebd49dc319c7342b86e653",
   "schema": 1,
   "source_links": {
     "balance": "https://data.eastmoney.com/bbsj/zcfz.html",
@@ -26,5 +26,5 @@
     "income": "https://data.eastmoney.com/bbsj/lrb.html",
     "market": "https://data.eastmoney.com/gzfx/list.html"
   },
-  "trade": "2026-12-21"
+  "trade": "2026-12-24"
 }
