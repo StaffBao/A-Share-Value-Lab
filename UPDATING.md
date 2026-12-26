@@ -10,7 +10,7 @@
 
 ## 定时配置
 
-当前工作流保留手动运行入口，定时段以注释形式提供。需要持续运行时，仓库所有者可以[编辑工作流](https://github.com/StaffBao/A-Share-Value-Lab/edit/main/.github/workflows/refresh.yml)，取消 `schedule` 及紧随其后的两行 `cron` 注释，保持缩进，提交到 `main`。启用后的北京时间如下。
+GitHub Actions 按北京时间在以下时段检查行情和财报，电脑关机也能运行。需要立即补查时，仍可手动运行。可在 [Actions 的定时运行记录](https://github.com/StaffBao/A-Share-Value-Lab/actions/workflows/refresh.yml?query=event%3Aschedule) 查看每次检查的结果。如果没有新数据，工作流不会生成新的数据提交。
 
 | 预计时间 | 检查什么 |
 | --- | --- |
